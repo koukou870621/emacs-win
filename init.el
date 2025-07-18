@@ -128,6 +128,37 @@
 
 
 
+(package-install-file "~/.emacs.default/download-tar/with-editor-20250531.2230.tar")
+(package-install-file "~/.emacs.default/download-tar/transient-20250701.1223.tar")
+
+(package-install-file "~/.emacs.default/download-tar/magit-section-20250704.2300.tar")
+(package-install-file "~/.emacs.default/download-tar/llama-20250701.1529.tar")
+(package-install-file "~/.emacs.default/download-tar/magit-20250715.716.tar")
+
+(package-install-file "~/.emacs.default/download-tar/xclip-1.11.1.tar")
+
+(package-install-file "~/.emacs.default/download-tar/expand-region-20241217.1840.tar")
+
+(package-install-file "~/.emacs.default/download-tar/eshell-z-20191116.333.tar")
+
+(package-install-file "~/.emacs.default/download-tar/desktop+-20170107.2132.tar")
+(package-install-file "~/.emacs.default/download-tar/yaml-mode-20241003.153.tar")
+(package-install-file "~/.emacs.default/download-tar/go-mode-20250311.156.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/gradle-mode-20150313.1905.tar")
+(package-install-file "~/.emacs.default/download-tar/groovy-mode-20230318.533.tar")
+(package-install-file "~/.emacs.default/download-tar/vue-mode-20240101.333.tar")
+(package-install-file "~/.emacs.default/download-tar/treesit-auto-20240511.1425.tar")
+
+
+
+
+
+
+
+
+
 
 
 
@@ -145,13 +176,16 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
    '(ace-jump-mode ace-window ag async avy cfrs company concurrent ctable
-		   dash deferred doom edbi elisp-autofmt epc evil f
-		   flycheck goto-chg helm helm-core helm-lsp ht hydra
-		   indium js2-mode js2-refactor json-process-client
-		   log4e lsp-mode lsp-treemacs lv markdown-mode
+		   dash deferred desktop+ doom edbi elisp-autofmt epc
+		   eshell-z evil expand-region f flycheck go-mode
+		   goto-chg gradle-mode groovy-mode helm helm-core
+		   helm-lsp ht hydra indium js2-mode js2-refactor
+		   json-process-client llama log4e lsp-mode
+		   lsp-treemacs lv magit magit-section markdown-mode
 		   multiple-cursors pdf-tools pfuture popwin posframe
-		   projectile s smex spinner tablist treemacs wfnames
-		   which-key yasnippet)))
+		   projectile s smex spinner tablist transient
+		   treemacs treesit-auto wfnames which-key with-editor
+		   xclip yaml-mode yasnippet)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
