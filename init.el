@@ -1,5 +1,7 @@
 (message "xxx")
+(setq esup-user-init-file "~/.emacs.default/init.el")
 
+;(profiler-start 'cpu)
 (setq minor-mode-alist
       (assq-delete-all 'auto-revert-mode minor-mode-alist))
 (setq minor-mode-alist
@@ -46,11 +48,11 @@
 (add-to-list 'load-path "~/.emacs.default/package/use-package")
 (require 'package)
 (package-initialize)
-(add-to-list
- 'package-archives '("gnu" . "https://elpa.gnu.org/packages/"))
-(add-to-list
- 'package-archives '("melpa" . "https://melpa.org/packages/")
- t)
+;(add-to-list
+; 'package-archives '("gnu" . "https://elpa.gnu.org/packages/"))
+;(add-to-list
+; 'package-archives '("melpa" . "https://melpa.org/packages/")
+; t)
 
 
 
@@ -161,10 +163,7 @@
 (unless (package-installed-p 'dash)
 (package-install-file "~/.emacs.default/download-tar/dash-20250312.1307.tar")
 
-  )
-
-
-
+)
 
 (unless (package-installed-p 'elisp-autofmt)
 (package-install-file "~/.emacs.default/download-tar/elisp-autofmt-20250611.2328.tar")
@@ -899,18 +898,305 @@
 
   )
 
-;
-;
-;
-;
 
-;
-;
+
+
+(unless (package-installed-p 'esup)
+(package-install-file "~/.emacs.default/download-tar/esup-20220202.2335.tar")
+
+  )
+
+
+
+
+(unless (package-installed-p 'benchmark-init)
+(package-install-file "~/.emacs.default/download-tar/benchmark-init-20250313.1200.tar")
+
+  )
+
+
+(use-package benchmark-init
+  :ensure t
+  :config
+  (add-hook 'after-init-hook #'benchmark-init/deactivate))
+
+
+
+
 (use-package
   evil
   :ensure t
+;  :defer t
   :config
   (evil-mode 1))
+
+
+(use-package
+  company
+  :ensure t
+  :defer t
+  :hook (after-init . global-company-mode)
+  :config
+  (setq
+   company-minimum-prefix-length 1
+   company-idle-delay 0.3
+   company-tooltip-limit 10
+   company-selection-wrap-around t
+   )
+  (global-company-mode 1)
+  )
+
+(use-package
+  multiple-cursors
+  :ensure t
+  :defer t
+  :config
+  )
+
+(use-package
+  pdf-tools
+  :ensure t
+  :defer t
+  :mode ("\\.pdf\\'" . pdf-view-mode)
+  :config
+  )
+
+(use-package
+  popwin
+  :ensure t
+  :defer t
+  :config
+  )
+
+(use-package
+  log4e
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  ag
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  elisp-autofmt
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  doom
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  ace-jump-mode
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  edbi
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  indium
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  smex
+  :ensure t
+  :defer t
+  :config
+  :bind (
+	 ("M-x" . smex)	 
+	 )
+  )
+
+(use-package
+  projectile
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  flycheck
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  hydra
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  which-key
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  dap-mode
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  helm-lsp
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  lsp-treemacs
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  magit
+  :ensure t
+  :commands (magit-status magit-blame)
+  :config)
+
+(use-package
+  xclip
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  expand-region
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  eshell-z
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  desktop+
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  yaml-mode
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  go-mode
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  gradle-mode
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  groovy-mode
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  vue-mode
+  :ensure t
+  :defer t
+  :config)
+  
+(use-package
+  treesit-auto
+  :ensure t
+  :defer t
+  :config
+  (global-treesit-auto-mode)
+  )
+
+(use-package
+  origami
+  :ensure t
+  :defer t
+  :hook
+  (vue-html-mode . origami-mode)
+  )
+
+(use-package
+  ivy
+  :ensure t
+  :defer t
+  :config
+  (ivy-mode 1))
+
+(use-package counsel
+  :ensure t
+  :defer t
+  :config)
+
+(use-package
+  swiper
+  :ensure t
+  :defer t
+  :bind
+  ("C-s" . swiper)
+  )
+
+(use-package
+  ox-hugo
+  :ensure t
+  :defer t
+  :after ox)
+
+(use-package
+  esup
+  :ensure t
+  :defer t
+  :config
+  )
+
+(popwin-mode 1)
+
+(custom-set-variables '(package-selected-packages nil))
+
+(prefer-coding-system 'utf-8)
+(add-to-list
+ 'mode-line-format '(:eval (format " %s" buffer-file-coding-system)))
+(setq make-backup-files nil)
+(set-face-attribute 'default nil :family "Noto Sans" :height 140)
+(setq treemacs-show-hidden-files t)
+(set-language-environment "Japanese")
+(global-display-line-numbers-mode)
+(menu-bar-mode -1)
+(tool-bar-mode -1)
+(add-to-list 'default-frame-alist '(fullscreen . maximize-window))
+(global-set-key (kbd "C-=") 'er/expand-region)
+(global-set-key (kbd "C--") 'er/contract-region)
+(setq backup-directory-alist '(("." . "~/backups")))
+(setq delete-old-versions t)
+(setq kept-new-versions 6)
+(setq kept-old-versions 2)
+
+(column-number-mode 1)
+
+
+
 
 
 (custom-set-variables
@@ -925,3 +1211,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  )
+
+(message "Emacs loaded in %s" (emacs-init-time)) 
+
+;(profiler-stop)
