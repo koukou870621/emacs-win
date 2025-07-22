@@ -1198,6 +1198,7 @@
 (use-package
  highlight-symbol
  :ensure t
+; :defer t
  :config
  (add-hook 'prog-mode-hook 'highlight-symbol-mode)
  (global-set-key (kbd "M-n") 'highlight-symbol-next)
@@ -1205,19 +1206,20 @@
  (global-set-key (kbd "M-<f3>") 'highlight-symbol-query-replace))
 
 
-;(put 'erase-buffer 'disabled nil)
-;(setq warning-minimum-level :error)
-;(require 'edebug)
-;(message "-----44----")
-;(use-package
-; google-translate
-; :ensure t
-; :custom (google-translate-backend-method 'curl)
-; :config
-; (setq google-translate-default-source-language "ja")
-; (setq google-translate-default-target-language "zh-CN"))
-;(global-set-key (kbd "C-c t") 'google-translate-at-point)
-;(global-set-key (kbd "C-c T") 'google-translate-query-translate)
+(put 'erase-buffer 'disabled nil)
+(setq warning-minimum-level :error)
+(require 'edebug)
+(message "-----44----")
+(use-package
+ google-translate
+ :ensure t
+ :defer t
+ :custom (google-translate-backend-method 'curl)
+ :config
+ (setq google-translate-default-source-language "ja")
+ (setq google-translate-default-target-language "zh-CN"))
+(global-set-key (kbd "C-c t") 'google-translate-at-point)
+(global-set-key (kbd "C-c T") 'google-translate-query-translate)
 ;
 ;
 ;
