@@ -692,10 +692,10 @@
   )
 
 
-;
 
-(unless (package-installed-p 'auto-highlight-symbol)
-(package-install-file "~/.emacs.default/download-tar/auto-highlight-symbol-20240627.650.tar")
+
+(unless (package-installed-p 'highlight-symbol)
+(package-install-file "~/.emacs.default/download-tar/highlight-symbol-20160102.2009.tar")
 
   )
 
@@ -1194,6 +1194,317 @@
 (setq kept-old-versions 2)
 
 (column-number-mode 1)
+
+(use-package
+ highlight-symbol
+ :ensure t
+ :config
+ (add-hook 'prog-mode-hook 'highlight-symbol-mode)
+ (global-set-key (kbd "M-n") 'highlight-symbol-next)
+ (global-set-key (kbd "M-p") 'highlight-symbol-prev)
+ (global-set-key (kbd "M-<f3>") 'highlight-symbol-query-replace))
+
+
+;(put 'erase-buffer 'disabled nil)
+;(setq warning-minimum-level :error)
+;(require 'edebug)
+;(message "-----44----")
+;(use-package
+; google-translate
+; :ensure t
+; :custom (google-translate-backend-method 'curl)
+; :config
+; (setq google-translate-default-source-language "ja")
+; (setq google-translate-default-target-language "zh-CN"))
+;(global-set-key (kbd "C-c t") 'google-translate-at-point)
+;(global-set-key (kbd "C-c T") 'google-translate-query-translate)
+;
+;
+;
+;
+;(use-package
+; pyim
+; :ensure t
+; :config (setq default-input-method "japanese"))
+;
+;
+;(use-package
+; sqlformat
+; :ensure t
+; :config
+; (setq sqlformat-command 'pgformatter) ;; 使用 pgformatter 作为格式化工具
+; (setq sqlformat-args '("-s2" "-g")) ;; 设置 pgformatter 的格式化参数
+; (add-hook 'sql-mode-hook 'sqlformat-on-save-mode)) ;; 保存时自动格式化
+;
+;
+;(use-package elpy :ensure t :init (elpy-enable) :config)
+;(add-to-list 'major-mode-remap-alist '(java-mode . java-ts-mode))
+;
+;(message "-----4411----")
+;
+;
+;;(use-package
+;; exec-path-from-shell
+;; :ensure t
+;; :config (exec-path-from-shell-initialize))
+;
+;
+;
+;(setq read-process-output-max (* 1024 1024))
+;(setq gc-cons-threshold 100000000)
+;
+;
+;(defun my-enable-lsp ()
+;  (interactive)
+;  (when (derived-mode-p 'js-mode 'vue-mode 'java-mode)
+;    (lsp)))
+;
+;;(add-hook 'js-mode-hook #'my-enable-lsp)
+;;(add-hook 'vue-mode-hook #'my-enable-lsp)
+;
+;
+;(use-package
+; lsp-mode
+; :ensure t
+; :commands lsp
+; :hook
+; (
+;  ;; (js-ts-mode . lsp)
+;  ;; (typescript-ts-mode . lsp)
+;   (typescript-mode . lsp)
+;  ;; (tsx-ts-mode . lsp)
+;   (web-mode . lsp)
+;  (java-ts-mode . lsp)
+;  )
+; :config
+; (setq
+;  lsp-enable-file-watchers nil
+;  lsp-prefer-capf t
+;  lsp-enable-symbol-highlighting nil
+;  lsp-enable-links nil
+;  lsp-lens-enable nil
+;  lsp-headerline-breadcrumb-enable nil
+;  lsp-log-io nil
+;  lsp-completion-provider :capf
+;  lsp-idle-delay 0.5
+;  lsp-response-timeout 2
+;  lsp-file-watch-ignored-directories '(".idea" "node_modules" ".git" ".svn" "build" "temlate" "resurces")
+;  lsp-enable-folding nil
+;  lsp-auto-guess-root nil
+;					;lsp-auto-configure nil
+; 
+; 
+;  )
+; )
+;
+;
+;
+;
+;
+;(message "-----4422----")
+;
+;
+;(defun execute-buffer ()
+;  "現在のバッファ内の全てのコードを実行します。"
+;  (interactive)
+;  (save-excursion
+;    (mark-whole-buffer)
+;    (eval-region (point-min) (point-max)))
+;  (deactivate-mark))
+;
+;
+;(setq popwin:popup-window-dedicated-p t)
+;(setq popwin:popup-window-stuck-p t)
+;(defun test22 (&rest args)
+;  (popwin:messages))
+;
+;
+;;(ido-mode t)
+;(setq ido-enable-flex-matching t)
+;
+;
+;(eval-after-load 'eshell '(require 'eshell-z nil t))
+;
+;(setq use-package-always-ensure t)
+;
+;(windmove-default-keybindings)
+;
+;
+;(defun generate-uuid ()
+;  ""
+;  (string-trim (shell-command-to-string "uuidgen")))
+;
+;(defun yas-unique-serialversionuid ()
+;  ""
+;  (let ((uuid
+;         (string-to-number (substring (replace-regexp-in-string
+;                                       "-" "" (generate-uuid))
+;                                      0 15)
+;                           16)))
+;    (format "%dL" uuid)))
+;
+;
+;(add-to-list 'auto-mode-alist '("\\.ya?ml\\'" . yaml-mode))
+;
+;;(require 'jump-xml)
+;(advice-add 'xref-find-definitions :around #'my-around-advice)
+;(advice-add 'kill-ring-save :after #'copy-to-windows-cliboard)
+;(advice-add 'kill-region :after #'copy-to-windows-cliboard)
+;(advice-add 'yank :around #'paste-from-windows-cliboard)
+;(advice-add 'save-buffer :after #'copy-jsp-to-tomcat-webapps)
+;
+;
+;(use-package
+;  ob-mermaid
+;  :ensure t
+;  :after org
+;  :config
+;  (add-to-list 'org-babel-load-languages '(mermaid . t))
+;  )
+;
+;(org-babel-do-load-languages
+; 'org-babel-load-languages '((dot . t) (plantuml . t) (mermaid . t)))
+;
+;(add-hook 'org-babel-after-execute-hook 'org-redisplay-inline-images)
+;(org-toggle-inline-images)
+;
+;
+;
+;(setq ob-mermaid-cli-path "/home/huanghao/.nvm/versions/node/v22.2.0/bin/mmdc")
+;
+;
+;(defun close-all-buffers ()
+;  "Close all buffers."
+;  (interactive)
+;  (mapc 'kill-buffer (buffer-list)))
+;
+;
+;(yas-global-mode 1)
+;(message "----55-----")
+;
+;
+;(use-package move-text :ensure t :config (move-text-default-bindings))
+;
+;;(use-package helm-themes :ensure t)
+;(use-package doom-themes :ensure t)
+;(use-package zenburn-theme :ensure t)
+;(use-package gruvbox-theme :ensure t)
+;(load-theme 'doom-dark+ t)
+;
+;(use-package prettier-js :ensure t)
+;
+;
+;(use-package
+; emmet-mode
+; :ensure t
+; :hook
+; ((web-mode . emmet-mode)
+;  (vue-mode . emmet-mode)
+;  (js2-mode . emmet-mode)
+;  (js-mode . emmet-mode)))
+;
+;;(use-package vterm :ensure t)
+;
+;
+;(use-package go-mode :ensure t :hook (go-mode . lsp-deferred))
+;
+;
+;(add-to-list 'load-path "~/soft/tern/emacs")
+;(autoload 'tern-mode "tern.el" nil t)
+;
+;;(add-hook 'js-mode-hook (lambda () (tern-mode t)))
+;
+;
+;
+;
+;(unless (package-installed-p 'elpy)
+;  (package-install 'elpy))
+;(elpy-enable)
+;
+;
+;(message "888888")
+;(use-package projectile)
+;(projectile-mode +1)
+;(setq projectile-enable-caching t)
+;(use-package flycheck)
+;(use-package yasnippet :config (yas-global-mode))
+;(setq lsp-enable-completion t)
+;
+;(setq lsp-disabled-clients '(semgrep-ls))
+;(use-package hydra)
+;
+;
+;(use-package
+; company
+; :ensure t
+; :hook (after-init . global-company-mode)
+; :config
+; (setq
+;  company-minimum-prefix-length 1
+;  company-idle-delay 0.3
+;  company-tooltip-limit 10
+;  company-selection-wrap-around t)
+; (global-company-mode 1))
+;;(add-hook 'org-mode-hook 'company-mode)
+;
+;
+;(use-package
+; lsp-ui
+; :ensure t
+; :commands lsp-ui-mode
+; :config
+; (setq lsp-ui-doc-enable nil)
+; (setq lsp-ui-sideline-enable nil)
+; (setq lsp-ui-peek-enable nil)
+; (setq lsp-ui-imenu-enable nil))
+;
+;(use-package which-key :config (which-key-mode))
+;(use-package
+; dap-mode
+; :after lsp-mode
+; :config (dap-auto-configure-mode))
+;(use-package helm-lsp)
+;(use-package helm :config (helm-mode))
+;(use-package lsp-treemacs)
+;
+;
+;(use-package
+; lsp-java
+; :hook (java-ts-mode . lsp-deferred)
+; :init
+; (setq
+;  lsp-java-vmargs
+;  (list
+;   "-Xmx1G"
+;   "-XX:+UseG1GC"
+;   "-XX:+UseStringDeduplication"
+;   "-javaagent:/home/huanghao/elisp_work/elisp/java/lombok-1.18.30.jar"))
+;
+; :config
+; (setq
+;  lsp-java-server-install-dir "~/elisp_work/elisp/java/jdtls-1.44.0"
+;  
+;  lsp-java-autobuild-enabled t
+;  lsp-java-import-gradle-enabled t
+;  lsp-java-import-maven-enabled t
+;  lsp-java-import-gradle-wrapper-enabled t
+;  ;  lsp-java-import-gradle-home (getenv "GRADLE_HOME")
+;  lsp-java-completion-enabled t))
+;
+;
+;(use-package dap-java :ensure nil)
+;
+;
+;
+;
+;(add-to-list 'auto-mode-alist '("\\.mjs\\'" . js-ts-mode))
+;
+;
+;(use-package
+;  typescript-mode
+;  :ensure t
+;  :mode ("\\.ts\\'" "\\.tsx\\'")
+;  )
 
 
 
