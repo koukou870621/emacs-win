@@ -61,6 +61,16 @@
 (use-package multiple-cursors :ensure t :config)
 
 
+
+
+(package-install-file "~/.emacs.default/download-tar/highlight-indentation-20210221.1418.tar")
+(package-install-file "~/.emacs.default/download-tar/edit-indirect-20240128.119.tar")
+
+(package-install-file "~/.emacs.default/download-tar/ssass-mode-20200211.132.tar")
+
+(package-install-file "~/.emacs.default/download-tar/vue-html-mode-20180428.2035.tar")
+(package-install-file "~/.emacs.default/download-tar/mmm-mode-20240222.428.tar")
+
 (package-install-file "~/.emacs.default/download-tar/s-20220902.1511.tar")
 (package-install-file "~/.emacs.default/download-tar/multiple-cursors-20250210.1813.tar")
 (package-install-file "~/.emacs.default/download-tar/pdf-tools-20240429.407.tar")
@@ -233,6 +243,9 @@
 
 (package-install-file "~/.emacs.default/download-tar/sqlformat-20240325.1006.tar")
 
+
+
+(package-install-file "~/.emacs.default/download-tar/pyvenv-20211014.707.tar")
 (package-install-file "~/.emacs.default/download-tar/elpy-20250404.2349.tar")
 
 
@@ -286,23 +299,16 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ace-jump-mode ace-window ag async auto-highlight-symbol autothemer
-		   avy bui cfrs company concurrent counsel ctable
-		   dap-mode dash deferred desktop+ doom doom-themes
-		   edbi elisp-autofmt emmet-mode epc eshell-z evil
-		   exec-path-from-shell expand-region f flycheck
-		   go-mode google-translate goto-chg gradle-mode
-		   groovy-mode gruvbox-theme helm helm-core helm-lsp
-		   ht hydra indium ivy js2-mode js2-refactor
-		   json-process-client llama log4e lsp-docker lsp-java
-		   lsp-mode lsp-treemacs lsp-ui lv magit magit-section
-		   markdown-mode move-text multiple-cursors ob-mermaid
-		   origami ox-hugo pdf-tools pfuture popup popwin
-		   posframe prettier-js projectile pyim reformatter
-		   request rime s smex spinner sqlformat swiper
-		   tablist tomelr transient treemacs treesit-auto
-		   typescript-mode vterm wfnames which-key with-editor
-		   xclip xr yaml yaml-mode yasnippet)))
+   '(ace-jump-mode ag auto-highlight-symbol counsel desktop+ doom
+		   doom-themes edbi elisp-autofmt elpy emmet-mode
+		   eshell-z evil exec-path-from-shell expand-region
+		   flycheck go-mode google-translate gradle-mode
+		   groovy-mode gruvbox-theme helm-lsp indium log4e
+		   lsp-java lsp-ui magit move-text ob-mermaid origami
+		   ox-hugo pdf-tools popwin prettier-js projectile
+		   pyim rime smex sqlformat treesit-auto
+		   typescript-mode vterm vue-mode which-key xclip
+		   yaml-mode zenburn-theme)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
