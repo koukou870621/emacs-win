@@ -1,5 +1,8 @@
 (message "xxx")
 (setq esup-user-init-file "~/.emacs.default/init.el")
+(setq package-enable-at-startup nil)
+(setq use-package-always-ensure nil)
+
 
 ;(profiler-start 'cpu)
 (setq minor-mode-alist
@@ -1327,7 +1330,6 @@
 ;
 ;(eval-after-load 'eshell '(require 'eshell-z nil t))
 ;
-;(setq use-package-always-ensure t)
 ;
 ;(windmove-default-keybindings)
 ;
