@@ -1,5 +1,41 @@
 (message "xxx")
 
+(setq minor-mode-alist
+      (assq-delete-all 'auto-revert-mode minor-mode-alist))
+(setq minor-mode-alist
+      (assq-delete-all 'smerge-mode minor-mode-alist))
+(setq minor-mode-alist
+      (assq-delete-all 'rainbow-blocks-mode minor-mode-alist))
+;(setq minor-mode-alist (assq-delete-all 'helm-mode minor-mode-alist))
+(setq minor-mode-alist
+      (assq-delete-all 'which-key-mode minor-mode-alist))
+(setq minor-mode-alist
+      (assq-delete-all 'highlight-symbol-mode minor-mode-alist))
+
+(setq org-startup-with-inline-images t)
+(setq project-web-root-map
+      '(("gwclerk" . "webapp") ("gwhozentool" . "WebRoot")))
+(prefer-coding-system 'utf-8)
+(set-language-environment "UTF-8")
+(set-terminal-coding-system 'utf-8)
+(set-keyboard-coding-system 'utf-8)
+(setq buffer-file-coding-system 'utf-8)
+(setq org-startup-with-inline-images t)
+(setq x-select-request-type '(UTF8_STRING COMPOUND_TEXT TEXT STRING))
+
+(setq default-input-method "japanese")
+;(setq plantuml-jar-path
+;      (expand-file-name "/usr/share/plantuml/plantuml.jar"))
+; (setq org-plantuml-jar-path plantuml-jar-path)
+
+
+(setq lsp-jdtls-log-devel "DEBUG")
+(setq debug-on-error t)
+
+(global-unset-key (kbd "C-z"))
+
+
+
 (defun open-init-file ()
   "快速打开 Emacs 的配置文件。"
   (interactive)
