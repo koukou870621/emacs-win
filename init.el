@@ -91,6 +91,15 @@
 
 (package-install-file "~/.emacs.default/download-tar/markdown-mode-20250716.1228.tar")
 (package-install-file "~/.emacs.default/download-tar/lsp-mode-20250708.39.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/bui-20210108.1141.tar")
+
+
+
+(package-install-file "~/.emacs.default/download-tar/yaml-20250316.1721.tar")
+(package-install-file "~/.emacs.default/download-tar/lsp-docker-20250228.2210.tar")
+
 (package-install-file "~/.emacs.default/download-tar/dap-mode-20250406.2127.tar")
 
 
@@ -151,15 +160,81 @@
 (package-install-file "~/.emacs.default/download-tar/vue-mode-20240101.333.tar")
 (package-install-file "~/.emacs.default/download-tar/treesit-auto-20240511.1425.tar")
 
+(package-install-file "~/.emacs.default/download-tar/origami-20200331.1019.tar")
+
+(package-install-file "~/.emacs.default/download-tar/ivy-20250417.1209.tar")
+
+
+
+(package-install-file "~/.emacs.default/download-tar/swiper-20250329.1401.tar")
+(package-install-file "~/.emacs.default/download-tar/counsel-20250329.1401.tar")
 
 
 
 
+(package-install-file "~/.emacs.default/download-tar/tomelr-0.4.3.tar")
+
+(package-install-file "~/.emacs.default/download-tar/ox-hugo-20250212.310.tar")
+
+(package-install-file "~/.emacs.default/download-tar/auto-highlight-symbol-20240627.650.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/popup-20250101.843.tar")
+(package-install-file "~/.emacs.default/download-tar/google-translate-20250115.609.tar")
+
+
+
+(package-install-file "~/.emacs.default/download-tar/rime-20241211.808.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/xr-2.1.tar")
+
+(package-install-file "~/.emacs.default/download-tar/pyim-20250225.650.tar")
+
+
+
+(package-install-file "~/.emacs.default/download-tar/reformatter-20241204.1051.tar")
+
+(package-install-file "~/.emacs.default/download-tar/sqlformat-20240325.1006.tar")
+
+(package-install-file "~/.emacs.default/download-tar/elpy-20250404.2349.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/exec-path-from-shell-20240411.859.tar")
+
+(package-install-file "~/.emacs.default/download-tar/ob-mermaid-20250621.1655.tar")
+
+(package-install-file "~/.emacs.default/download-tar/move-text-20231204.1514.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/doom-themes-20250614.958.tar")
+
+(package-install-file "~/.emacs.default/download-tar/zenburn-theme-20240926.619.tar")
+
+
+
+(package-install-file "~/.emacs.default/download-tar/autothemer-20230414.1419.tar")
+(package-install-file "~/.emacs.default/download-tar/gruvbox-theme-20250117.222.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/prettier-js-20250705.322.tar")
+
+(package-install-file "~/.emacs.default/download-tar/emmet-mode-20240617.45.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/vterm-20241218.331.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/lsp-ui-20250228.2155.tar")
+
+
+(package-install-file "~/.emacs.default/download-tar/request-20250219.2213.tar")
+(package-install-file "~/.emacs.default/download-tar/lsp-java-20250712.2133.tar")
 
 
 
 
-
+(package-install-file "~/.emacs.default/download-tar/typescript-mode-20250118.2056.tar")
 
 
 (use-package
@@ -175,17 +250,23 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ace-jump-mode ace-window ag async avy cfrs company concurrent ctable
-		   dash deferred desktop+ doom edbi elisp-autofmt epc
-		   eshell-z evil expand-region f flycheck go-mode
-		   goto-chg gradle-mode groovy-mode helm helm-core
-		   helm-lsp ht hydra indium js2-mode js2-refactor
-		   json-process-client llama log4e lsp-mode
-		   lsp-treemacs lv magit magit-section markdown-mode
-		   multiple-cursors pdf-tools pfuture popwin posframe
-		   projectile s smex spinner tablist transient
-		   treemacs treesit-auto wfnames which-key with-editor
-		   xclip yaml-mode yasnippet)))
+   '(ace-jump-mode ace-window ag async auto-highlight-symbol autothemer
+		   avy bui cfrs company concurrent counsel ctable
+		   dap-mode dash deferred desktop+ doom doom-themes
+		   edbi elisp-autofmt emmet-mode epc eshell-z evil
+		   exec-path-from-shell expand-region f flycheck
+		   go-mode google-translate goto-chg gradle-mode
+		   groovy-mode gruvbox-theme helm helm-core helm-lsp
+		   ht hydra indium ivy js2-mode js2-refactor
+		   json-process-client llama log4e lsp-docker lsp-java
+		   lsp-mode lsp-treemacs lsp-ui lv magit magit-section
+		   markdown-mode move-text multiple-cursors ob-mermaid
+		   origami ox-hugo pdf-tools pfuture popup popwin
+		   posframe prettier-js projectile pyim reformatter
+		   request rime s smex spinner sqlformat swiper
+		   tablist tomelr transient treemacs treesit-auto
+		   typescript-mode vterm wfnames which-key with-editor
+		   xclip xr yaml yaml-mode yasnippet)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
