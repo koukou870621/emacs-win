@@ -63,7 +63,6 @@
 ;  (package-refresh-contents)
   (package-install 'use-package))
 
-(use-package multiple-cursors :ensure t :config)
 
 
 
@@ -919,7 +918,7 @@
 
 
 (use-package benchmark-init
-  :ensure t
+  :ensure nil
   :config
   (add-hook 'after-init-hook #'benchmark-init/deactivate))
 
@@ -928,7 +927,7 @@
 
 (use-package
   evil
-  :ensure t
+  :ensure nil
 ;  :defer t
   :config
   (evil-mode 1))
@@ -936,7 +935,7 @@
 
 (use-package
   company
-  :ensure t
+  :ensure nil
   :defer t
   :hook (after-init . global-company-mode)
   :config
@@ -951,14 +950,14 @@
 
 (use-package
   multiple-cursors
-  :ensure t
+  :ensure nil
   :defer t
   :config
   )
 
 (use-package
   pdf-tools
-  :ensure t
+  :ensure nil
   :defer t
   :mode ("\\.pdf\\'" . pdf-view-mode)
   :config
@@ -966,56 +965,56 @@
 
 (use-package
   popwin
-  :ensure t
+  :ensure nil
   :defer t
   :config
   )
 
 (use-package
   log4e
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   ag
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   elisp-autofmt
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   doom
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   ace-jump-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   edbi
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   indium
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   smex
-  :ensure t
+  :ensure nil
   :defer t
   :config
   :bind (
@@ -1025,109 +1024,109 @@
 
 (use-package
   projectile
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   flycheck
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   hydra
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   which-key
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   dap-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   helm-lsp
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   lsp-treemacs
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   magit
-  :ensure t
+  :ensure nil
   :commands (magit-status magit-blame)
   :config)
 
 (use-package
   xclip
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   expand-region
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   eshell-z
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   desktop+
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   yaml-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   go-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   gradle-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   groovy-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   vue-mode
-  :ensure t
+  :ensure nil
   :defer t
   :config)
   
 (use-package
   treesit-auto
-  :ensure t
+  :ensure nil
   :defer t
   :config
   (global-treesit-auto-mode)
@@ -1135,7 +1134,7 @@
 
 (use-package
   origami
-  :ensure t
+  :ensure nil
   :defer t
   :hook
   (vue-html-mode . origami-mode)
@@ -1143,19 +1142,19 @@
 
 (use-package
   ivy
-  :ensure t
+  :ensure nil
   :defer t
   :config
   (ivy-mode 1))
 
 (use-package counsel
-  :ensure t
+  :ensure nil
   :defer t
   :config)
 
 (use-package
   swiper
-  :ensure t
+  :ensure nil
   :defer t
   :bind
   ("C-s" . swiper)
@@ -1163,13 +1162,13 @@
 
 (use-package
   ox-hugo
-  :ensure t
+  :ensure nil
   :defer t
   :after ox)
 
 (use-package
   esup
-  :ensure t
+  :ensure nil
   :defer t
   :config
   )
@@ -1200,7 +1199,7 @@
 
 (use-package
  highlight-symbol
- :ensure t
+ :ensure nil
 ; :defer t
  :config
  (add-hook 'prog-mode-hook 'highlight-symbol-mode)
@@ -1215,7 +1214,7 @@
 (message "-----44----")
 (use-package
  google-translate
- :ensure t
+ :ensure nil
  :defer t
  :custom (google-translate-backend-method 'curl)
  :config
