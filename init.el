@@ -50,7 +50,7 @@
 
 (add-to-list 'load-path "~/.emacs.default/package/use-package")
 (require 'package)
-(package-initialize)
+;(package-initialize)
 ;(add-to-list
 ; 'package-archives '("gnu" . "https://elpa.gnu.org/packages/"))
 ;(add-to-list
