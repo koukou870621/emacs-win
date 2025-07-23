@@ -1226,23 +1226,31 @@
 ;
 ;
 ;
-;(use-package
-; pyim
-; :ensure t
-; :config (setq default-input-method "japanese"))
+(use-package
+ pyim
+ :ensure nil
+ :defer t
+ :config (setq default-input-method "japanese"))
+
+
+(use-package
+ sqlformat
+ :ensure nil
+ :defer t 
+ :config
+ (setq sqlformat-command 'pgformatter) ;; 使用 pgformatter 作为格式化工具
+ (setq sqlformat-args '("-s2" "-g")) ;; 设置 pgformatter 的格式化参数
+ (add-hook 'sql-mode-hook 'sqlformat-on-save-mode)) ;; 保存时自动格式化
 ;
 ;
-;(use-package
-; sqlformat
-; :ensure t
-; :config
-; (setq sqlformat-command 'pgformatter) ;; 使用 pgformatter 作为格式化工具
-; (setq sqlformat-args '("-s2" "-g")) ;; 设置 pgformatter 的格式化参数
-; (add-hook 'sql-mode-hook 'sqlformat-on-save-mode)) ;; 保存时自动格式化
-;
-;
-;(use-package elpy :ensure t :init (elpy-enable) :config)
-;(add-to-list 'major-mode-remap-alist '(java-mode . java-ts-mode))
+(use-package
+  elpy
+  :ensure nil
+  :commands (elpy-enable)
+  :init (add-hook 'python-mode-hook #'elpy-enable)
+  )
+
+(add-to-list 'major-mode-remap-alist '(java-mode . java-ts-mode))
 ;
 ;(message "-----4411----")
 ;
@@ -1254,52 +1262,52 @@
 ;
 ;
 ;
-;(setq read-process-output-max (* 1024 1024))
-;(setq gc-cons-threshold 100000000)
+(setq read-process-output-max (* 1024 1024))
+(setq gc-cons-threshold 100000000)
 ;
 ;
-;(defun my-enable-lsp ()
-;  (interactive)
-;  (when (derived-mode-p 'js-mode 'vue-mode 'java-mode)
-;    (lsp)))
+(defun my-enable-lsp ()
+  (interactive)
+  (when (derived-mode-p 'js-mode 'vue-mode 'java-mode)
+    (lsp)))
 ;
 ;;(add-hook 'js-mode-hook #'my-enable-lsp)
 ;;(add-hook 'vue-mode-hook #'my-enable-lsp)
 ;
 ;
-;(use-package
-; lsp-mode
-; :ensure t
-; :commands lsp
-; :hook
-; (
-;  ;; (js-ts-mode . lsp)
-;  ;; (typescript-ts-mode . lsp)
-;   (typescript-mode . lsp)
-;  ;; (tsx-ts-mode . lsp)
-;   (web-mode . lsp)
-;  (java-ts-mode . lsp)
-;  )
-; :config
-; (setq
-;  lsp-enable-file-watchers nil
-;  lsp-prefer-capf t
-;  lsp-enable-symbol-highlighting nil
-;  lsp-enable-links nil
-;  lsp-lens-enable nil
-;  lsp-headerline-breadcrumb-enable nil
-;  lsp-log-io nil
-;  lsp-completion-provider :capf
-;  lsp-idle-delay 0.5
-;  lsp-response-timeout 2
-;  lsp-file-watch-ignored-directories '(".idea" "node_modules" ".git" ".svn" "build" "temlate" "resurces")
-;  lsp-enable-folding nil
-;  lsp-auto-guess-root nil
-;					;lsp-auto-configure nil
+(use-package
+ lsp-mode
+ :ensure nil
+ :commands lsp
+ :hook
+ (
+  ;; (js-ts-mode . lsp)
+  ;; (typescript-ts-mode . lsp)
+   (typescript-mode . lsp)
+  ;; (tsx-ts-mode . lsp)
+   (web-mode . lsp)
+  (java-ts-mode . lsp)
+  )
+ :config
+ (setq
+  lsp-enable-file-watchers nil
+  lsp-prefer-capf t
+  lsp-enable-symbol-highlighting nil
+  lsp-enable-links nil
+  lsp-lens-enable nil
+  lsp-headerline-breadcrumb-enable nil
+  lsp-log-io nil
+  lsp-completion-provider :capf
+  lsp-idle-delay 0.5
+  lsp-response-timeout 2
+  lsp-file-watch-ignored-directories '(".idea" "node_modules" ".git" ".svn" "build" "temlate" "resurces")
+  lsp-enable-folding nil
+  lsp-auto-guess-root nil
+					;lsp-auto-configure nil
 ; 
 ; 
-;  )
-; )
+  )
+ )
 ;
 ;
 ;
