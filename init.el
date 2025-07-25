@@ -997,7 +997,7 @@
 (use-package
   ace-jump-mode
   :ensure nil
-  :defer t
+  :defer nil
   :config)
 
 (use-package
@@ -1061,8 +1061,10 @@
 (use-package
   lsp-treemacs
   :ensure nil
-  :defer t
-  :config)
+  :defer nil
+  :config
+ (lsp-treemacs-sync-mode 1)
+  )
 
 (use-package
   magit
