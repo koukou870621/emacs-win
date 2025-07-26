@@ -1,5 +1,6 @@
 (message "xxx")
-(setq esup-user-init-file "~/.emacs.default/init.el")
+(setq config-base-path "~/emacs-win")
+(setq esup-user-init-file (concat config-base-path "/init.el"))
 (setq package-enable-at-startup nil)
 (setq use-package-always-ensure nil)
 
@@ -44,7 +45,7 @@
 (defun open-init-file ()
   "快速打开 Emacs 的配置文件。"
   (interactive)
-  (find-file "~/.emacs.default/init.el"))
+  (find-file esup-user-init-file))
 
 (global-set-key (kbd "C-c i") #'open-init-file)
 
@@ -67,29 +68,29 @@
 
 
 (unless (package-installed-p 'highlight-indentation)
-(package-install-file "~/.emacs.default/download-tar/highlight-indentation-20210221.1418.tar"))
+(package-install-file (concat config-base-path "/download-tar/highlight-indentation-20210221.1418.tar")))
 
 (unless (package-installed-p 'edit-indirect)
-(package-install-file "~/.emacs.default/download-tar/edit-indirect-20240128.119.tar")
+(package-install-file (concat config-base-path "/download-tar/edit-indirect-20240128.119.tar"))
   )
 
 
 
 (unless (package-installed-p 'ssass-mode)
-(package-install-file "~/.emacs.default/download-tar/ssass-mode-20200211.132.tar")
+(package-install-file (concat config-base-path "/download-tar/ssass-mode-20200211.132.tar"))
   )
 
 
 
 (unless (package-installed-p 'vue-html-mode)
-(package-install-file "~/.emacs.default/download-tar/vue-html-mode-20180428.2035.tar")
+(package-install-file (concat config-base-path "/download-tar/vue-html-mode-20180428.2035.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'mmm-mode)
-(package-install-file "~/.emacs.default/download-tar/mmm-mode-20240222.428.tar")
+(package-install-file (concat config-base-path "/download-tar/mmm-mode-20240222.428.tar"))
 
   )
 
@@ -97,64 +98,71 @@
 
 (unless (package-installed-p 's)
 
-(package-install-file "~/.emacs.default/download-tar/s-20220902.1511.tar")
+(package-install-file (concat config-base-path "/download-tar/s-20220902.1511.tar"))
   )
 
 
 
 (unless (package-installed-p 'multiple-cursors)
- (package-install-file "~/.emacs.default/download-tar/multiple-cursors-20250210.1813.tar")
+ (package-install-file (concat config-base-path  "/download-tar/multiple-cursors-20250210.1813.tar"))
   )
-
-
-
-(unless (package-installed-p 'pdf-tools)
-	(package-install-file "~/.emacs.default/download-tar/pdf-tools-20240429.407.tar")
-
-  )
-
 
 
 (unless (package-installed-p 'tablist)
-(package-install-file "~/.emacs.default/download-tar/tablist-20231019.1126.tar")
+(package-install-file (concat config-base-path  "/download-tar/tablist-20231019.1126.tar"))
 
   )
+
+
+(unless (package-installed-p 'pdf-tools)
+	(package-install-file (concat config-base-path "/download-tar/pdf-tools-20240429.407.tar"))
+
+  )
+
+
+
 
 
 
 (unless (package-installed-p 'popwin)
-(package-install-file "~/.emacs.default/download-tar/popwin-20240925.752.tar")
-
-  )
-
-
-
-(unless (package-installed-p 'evil)
-(package-install-file "~/.emacs.default/download-tar/evil-20250318.1816.tar")
+(package-install-file (concat config-base-path "/download-tar/popwin-20240925.752.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'goto-chg)
-(package-install-file "~/.emacs.default/download-tar/goto-chg-20240407.1110.tar")
+(package-install-file (concat config-base-path  "/download-tar/goto-chg-20240407.1110.tar"))
 
   )
+
+
+(unless (package-installed-p 'evil)
+(package-install-file (concat config-base-path "/download-tar/evil-20250318.1816.tar"))
+
+  )
+
+
 
 
 
 
 
 (unless (package-installed-p 'log4e)
-(package-install-file "~/.emacs.default/download-tar/log4e-20240123.1313.tar")
+(package-install-file (concat config-base-path "/download-tar/log4e-20240123.1313.tar"))
 
   )
 
+
+(unless (package-installed-p 'dash)
+(package-install-file (concat config-base-path "/download-tar/dash-20250312.1307.tar"))
+
+)
 
 
 
 (unless (package-installed-p 'ag)
-(package-install-file "~/.emacs.default/download-tar/ag-20201031.2202.tar")
+(package-install-file (concat config-base-path "/download-tar/ag-20201031.2202.tar"))
 
   )
 
@@ -162,20 +170,16 @@
 
 
 
-(unless (package-installed-p 'dash)
-(package-install-file "~/.emacs.default/download-tar/dash-20250312.1307.tar")
-
-)
 
 (unless (package-installed-p 'elisp-autofmt)
-(package-install-file "~/.emacs.default/download-tar/elisp-autofmt-20250611.2328.tar")
+(package-install-file (concat config-base-path "/download-tar/elisp-autofmt-20250611.2328.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'doom)
-(package-install-file "~/.emacs.default/download-tar/doom-20180301.2308.tar")
+(package-install-file (concat config-base-path "/download-tar/doom-20180301.2308.tar"))
 
   )
 
@@ -183,7 +187,7 @@
 
 
 (unless (package-installed-p 'ace-jump-mode)
-(package-install-file "~/.emacs.default/download-tar/ace-jump-mode-20140616.815.tar")
+(package-install-file (concat config-base-path  "/download-tar/ace-jump-mode-20140616.815.tar"))
 
   )
 
@@ -193,14 +197,14 @@
 
 
 (unless (package-installed-p 'deferred)
-(package-install-file "~/.emacs.default/download-tar/deferred-20170901.1330.tar")
+(package-install-file (concat config-base-path "/download-tar/deferred-20170901.1330.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'concurrent)
-(package-install-file "~/.emacs.default/download-tar/concurrent-20170601.435.tar")
+(package-install-file (concat config-base-path "/download-tar/concurrent-20170601.435.tar"))
 
   )
 
@@ -209,7 +213,7 @@
 
 
 (unless (package-installed-p 'ctable)
-(package-install-file "~/.emacs.default/download-tar/ctable-20210128.629.tar")
+(package-install-file (concat config-base-path  "/download-tar/ctable-20210128.629.tar"))
 
   )
 
@@ -222,7 +226,7 @@
 
 
 (unless (package-installed-p 'epc)
-(package-install-file "~/.emacs.default/download-tar/epc-20140610.534.tar")
+(package-install-file (concat config-base-path "/download-tar/epc-20140610.534.tar"))
 
   )
 
@@ -232,7 +236,7 @@
 
 
 (unless (package-installed-p 'edbi)
-(package-install-file "~/.emacs.default/download-tar/edbi-20160225.141.tar")
+(package-install-file (concat config-base-path  "/download-tar/edbi-20160225.141.tar"))
 
   )
 
@@ -240,7 +244,7 @@
 
 
 (unless (package-installed-p 'yasnippet)
-(package-install-file "~/.emacs.default/download-tar/yasnippet-20250602.1342.tar")
+(package-install-file (concat config-base-path  "/download-tar/yasnippet-20250602.1342.tar"))
 
   )
 
@@ -249,27 +253,29 @@
 ;
 ;
 ;
-
-
-(unless (package-installed-p 'js2-refactor)
-(package-install-file "~/.emacs.default/download-tar/js2-refactor-20250210.1811.tar")
-
-  )
-
 
 
 
 (unless (package-installed-p 'js2-mode)
-(package-install-file "~/.emacs.default/download-tar/js2-mode-20241205.140.tar")
+(package-install-file (concat config-base-path "/download-tar/js2-mode-20241205.140.tar"))
 
   )
+
+
+(unless (package-installed-p 'js2-refactor)
+(package-install-file (concat config-base-path  "/download-tar/js2-refactor-20250210.1811.tar"))
+
+  )
+
+
+
 
 
 
 
 
 (unless (package-installed-p 'company)
-(package-install-file "~/.emacs.default/download-tar/company-20250426.1319.tar")
+(package-install-file (concat config-base-path  "/download-tar/company-20250426.1319.tar"))
 
   )
 
@@ -279,7 +285,7 @@
 ;
 
 (unless (package-installed-p 'json-process-client)
-(package-install-file "~/.emacs.default/download-tar/json-process-client-20250330.728.tar")
+(package-install-file (concat config-base-path "/download-tar/json-process-client-20250330.728.tar"))
 
   )
 
@@ -288,7 +294,7 @@
 ;
 ;
 (unless (package-installed-p 'indium)
-(package-install-file "~/.emacs.default/download-tar/indium-20210309.1210.tar")
+(package-install-file (concat config-base-path "/download-tar/indium-20210309.1210.tar"))
 
   )
 
@@ -297,14 +303,14 @@
 
 
 (unless (package-installed-p 'smex)
-(package-install-file "~/.emacs.default/download-tar/smex-20151212.2209.tar")
+(package-install-file (concat config-base-path  "/download-tar/smex-20151212.2209.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'projectile)
-(package-install-file "~/.emacs.default/download-tar/projectile-20250704.908.tar")
+(package-install-file (concat config-base-path  "/download-tar/projectile-20250704.908.tar"))
 
   )
 
@@ -312,13 +318,13 @@
 
 (unless (package-installed-p 'flycheck)
 
-(package-install-file "~/.emacs.default/download-tar/flycheck-20250527.907.tar")
+(package-install-file (concat config-base-path  "/download-tar/flycheck-20250527.907.tar"))
   )
 
 
 
 (unless (package-installed-p 'lv)
-(package-install-file "~/.emacs.default/download-tar/lv-20200507.1518.tar")
+(package-install-file (concat config-base-path  "/download-tar/lv-20200507.1518.tar"))
 
   )
 
@@ -328,21 +334,21 @@
 ;
 ;
 (unless (package-installed-p 'hydra)
-(package-install-file "~/.emacs.default/download-tar/hydra-20250316.1254.tar")
+(package-install-file (concat config-base-path  "/download-tar/hydra-20250316.1254.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'which-key)
-(package-install-file "~/.emacs.default/download-tar/which-key-20240620.2145.tar")
+(package-install-file (concat config-base-path "/download-tar/which-key-20240620.2145.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'ht)
-(package-install-file "~/.emacs.default/download-tar/ht-20230703.558.tar")
+(package-install-file (concat config-base-path  "/download-tar/ht-20230703.558.tar"))
 
   )
 
@@ -354,21 +360,21 @@
 ;
 ;
 (unless (package-installed-p 'f)
-(package-install-file "~/.emacs.default/download-tar/f-20241003.1131.tar")
+(package-install-file (concat config-base-path  "/download-tar/f-20241003.1131.tar"))
 
   )
 
 
 ;
 (unless (package-installed-p 'spinner)
-(package-install-file "~/.emacs.default/download-tar/spinner-1.7.4.tar")
+(package-install-file  (concat config-base-path  "/download-tar/spinner-1.7.4.tar"))
 
   )
 
 
 ;
 (unless (package-installed-p 'markdown-mode)
-(package-install-file "~/.emacs.default/download-tar/markdown-mode-20250716.1228.tar")
+(package-install-file (concat config-base-path "/download-tar/markdown-mode-20250716.1228.tar"))
 
   )
 
@@ -379,13 +385,13 @@
 ;
 ;
 (unless (package-installed-p 'lsp-mode)
-(package-install-file "~/.emacs.default/download-tar/lsp-mode-20250708.39.tar")
+(package-install-file (concat config-base-path "/download-tar/lsp-mode-20250708.39.tar"))
 
   )
 
 
 (unless (package-installed-p 'bui)
-(package-install-file "~/.emacs.default/download-tar/bui-20210108.1141.tar")
+(package-install-file (concat config-base-path  "/download-tar/bui-20210108.1141.tar"))
 
   )
 
@@ -393,7 +399,7 @@
 ;
 ;
 (unless (package-installed-p 'yaml)
-(package-install-file "~/.emacs.default/download-tar/yaml-20250316.1721.tar")
+(package-install-file (concat config-base-path  "/download-tar/yaml-20250316.1721.tar"))
 
   )
 
@@ -402,15 +408,57 @@
 ;
 ;
 (unless (package-installed-p 'lsp-docker)
-(package-install-file "~/.emacs.default/download-tar/lsp-docker-20250228.2210.tar")
+(package-install-file (concat config-base-path  "/download-tar/lsp-docker-20250228.2210.tar"))
 
   )
 
 
 
+(unless (package-installed-p 'avy)
+(package-install-file (concat config-base-path  "/download-tar/avy-20241101.1357.tar"))
+
+  )
+
+
+(unless (package-installed-p 'ace-window)
+(package-install-file (concat config-base-path  "/download-tar/ace-window-20220911.358.tar"))
+
+  )
+
+
+
+(unless (package-installed-p 'pfuture)
+(package-install-file (concat config-base-path  "/download-tar/pfuture-20220913.1401.tar"))
+
+  )
+
+(unless (package-installed-p 'posframe)
+(package-install-file (concat config-base-path "/download-tar/posframe-20250211.110.tar"))
+
+  )
+
+
+(unless (package-installed-p 'cfrs)
+(package-install-file (concat config-base-path  "/download-tar/cfrs-20220129.1149.tar"))
+
+  )
+
+
+(unless (package-installed-p 'treemacs)
+(package-install-file  (concat config-base-path  "/download-tar/treemacs-20250715.626.tar"))
+
+  )
+
+
+(unless (package-installed-p 'lsp-treemacs)
+(package-install-file (concat config-base-path "/download-tar/lsp-treemacs-20250328.1727.tar"))
+
+  )
+
+
 
 (unless (package-installed-p 'dap-mode)
-(package-install-file "~/.emacs.default/download-tar/dap-mode-20250406.2127.tar")
+(package-install-file (concat config-base-path  "/download-tar/dap-mode-20250406.2127.tar"))
 
   )
 
@@ -418,7 +466,7 @@
 ;
 
 (unless (package-installed-p 'wfnames)
-(package-install-file "~/.emacs.default/download-tar/wfnames-20240820.906.tar")
+(package-install-file (concat config-base-path  "/download-tar/wfnames-20240820.906.tar"))
 
   )
 
@@ -426,17 +474,13 @@
 ;
 ;
 
-(unless (package-installed-p 'helm)
-(package-install-file "~/.emacs.default/download-tar/helm-20250717.904.tar")
-
-  )
 
 
 ;
 
 
 (unless (package-installed-p 'async)
-(package-install-file "~/.emacs.default/download-tar/async-20250325.509.tar")
+(package-install-file (concat config-base-path  "/download-tar/async-20250325.509.tar"))
 
   )
 
@@ -449,63 +493,20 @@
 
 
 (unless (package-installed-p 'helm-core)
-(package-install-file "~/.emacs.default/download-tar/helm-core-20250713.412.tar")
+(package-install-file (concat config-base-path  "/download-tar/helm-core-20250713.412.tar"))
 
   )
 
 
+(unless (package-installed-p 'helm)
+(package-install-file (concat config-base-path  "/download-tar/helm-20250717.904.tar"))
+
+  )
 
 
 
 (unless (package-installed-p 'helm-lsp)
-(package-install-file "~/.emacs.default/download-tar/helm-lsp-20241118.1931.tar")
-
-  )
-
-
-;
-
-(unless (package-installed-p 'avy)
-(package-install-file "~/.emacs.default/download-tar/avy-20241101.1357.tar")
-
-  )
-
-
-;
-;
-;
-(unless (package-installed-p 'ace-window)
-(package-install-file "~/.emacs.default/download-tar/ace-window-20220911.358.tar")
-
-  )
-
-
-;
-
-(unless (package-installed-p 'pfuture)
-(package-install-file "~/.emacs.default/download-tar/pfuture-20220913.1401.tar")
-
-  )
-
-
-;
-;
-;
-;
-
-
-(unless (package-installed-p 'posframe)
-(package-install-file "~/.emacs.default/download-tar/posframe-20250211.110.tar")
-
-  )
-
-
-;
-;
-
-
-(unless (package-installed-p 'cfrs)
-(package-install-file "~/.emacs.default/download-tar/cfrs-20220129.1149.tar")
+(package-install-file (concat config-base-path  "/download-tar/helm-lsp-20241118.1931.tar"))
 
   )
 
@@ -513,23 +514,38 @@
 ;
 
 
-(unless (package-installed-p 'treemacs)
-(package-install-file "~/.emacs.default/download-tar/treemacs-20250715.626.tar")
-
-  )
-
+;
+;
+;
 
 
-(unless (package-installed-p 'lsp-treemacs)
-(package-install-file "~/.emacs.default/download-tar/lsp-treemacs-20250328.1727.tar")
+;
 
-  )
+
+;
+;
+;
+;
+
+
+
+
+;
+;
+
+
+
+
+;
+
+
+
 
 
 
 
 (unless (package-installed-p 'with-editor)
-(package-install-file "~/.emacs.default/download-tar/with-editor-20250531.2230.tar")
+(package-install-file (concat config-base-path  "/download-tar/with-editor-20250531.2230.tar"))
 
   )
 
@@ -538,39 +554,40 @@
 ;
 ;
 ;
+;(find-library "transient")
 
-
-(unless (package-installed-p 'transient)
-(package-install-file "~/.emacs.default/download-tar/transient-20250701.1223.tar")
+(unless (package-installed-p 'transient '(0 9 3))
+(package-install-file (concat config-base-path  "/download-tar/transient-20250701.1223.tar"))
 
   )
 
+
+(unless (package-installed-p 'llama)
+(package-install-file (concat config-base-path  "/download-tar/llama-20250701.1529.tar"))
+
+  )
 
 
 (unless (package-installed-p 'magit-section)
-(package-install-file "~/.emacs.default/download-tar/magit-section-20250704.2300.tar")
+(package-install-file (concat config-base-path  "/download-tar/magit-section-20250704.2300.tar"))
 
   )
 
 
 ;
 
-(unless (package-installed-p 'llama)
-(package-install-file "~/.emacs.default/download-tar/llama-20250701.1529.tar")
-
-  )
 
 
 
 (unless (package-installed-p 'magit)
-(package-install-file "~/.emacs.default/download-tar/magit-20250715.716.tar")
+(package-install-file (concat config-base-path  "/download-tar/magit-20250715.716.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'xclip)
-(package-install-file "~/.emacs.default/download-tar/xclip-1.11.1.tar")
+(package-install-file (concat config-base-path  "/download-tar/xclip-1.11.1.tar"))
 
   )
 
@@ -578,7 +595,7 @@
 ;
 
 (unless (package-installed-p 'expand-region)
-(package-install-file "~/.emacs.default/download-tar/expand-region-20241217.1840.tar")
+(package-install-file (concat config-base-path  "/download-tar/expand-region-20241217.1840.tar"))
 
   )
 
@@ -586,7 +603,7 @@
 ;
 
 (unless (package-installed-p 'eshell-z)
-(package-install-file "~/.emacs.default/download-tar/eshell-z-20191116.333.tar")
+(package-install-file (concat config-base-path  "/download-tar/eshell-z-20191116.333.tar"))
 
   )
 
@@ -594,7 +611,7 @@
 ;
 
 (unless (package-installed-p 'desktop+)
-(package-install-file "~/.emacs.default/download-tar/desktop+-20170107.2132.tar")
+(package-install-file (concat config-base-path  "/download-tar/desktop+-20170107.2132.tar"))
 
   )
 
@@ -602,21 +619,21 @@
 ;
 
 (unless (package-installed-p 'yaml-mode)
-(package-install-file "~/.emacs.default/download-tar/yaml-mode-20241003.153.tar")
+(package-install-file (concat config-base-path  "/download-tar/yaml-mode-20241003.153.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'go-mode)
-(package-install-file "~/.emacs.default/download-tar/go-mode-20250311.156.tar")
+(package-install-file (concat config-base-path  "/download-tar/go-mode-20250311.156.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'gradle-mode)
-(package-install-file "~/.emacs.default/download-tar/gradle-mode-20150313.1905.tar")
+(package-install-file (concat config-base-path  "/download-tar/gradle-mode-20150313.1905.tar"))
 
   )
 
@@ -625,28 +642,28 @@
 ;
 
 (unless (package-installed-p 'groovy-mode)
-(package-install-file "~/.emacs.default/download-tar/groovy-mode-20230318.533.tar")
+(package-install-file (concat config-base-path  "/download-tar/groovy-mode-20230318.533.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'vue-mode)
-(package-install-file "~/.emacs.default/download-tar/vue-mode-20240101.333.tar")
+(package-install-file (concat config-base-path  "/download-tar/vue-mode-20240101.333.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'treesit-auto)
-(package-install-file "~/.emacs.default/download-tar/treesit-auto-20240511.1425.tar")
+(package-install-file (concat config-base-path  "/download-tar/treesit-auto-20240511.1425.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'origami)
-(package-install-file "~/.emacs.default/download-tar/origami-20200331.1019.tar")
+(package-install-file (concat config-base-path  "/download-tar/origami-20200331.1019.tar"))
 
   )
 
@@ -654,7 +671,7 @@
 ;
 
 (unless (package-installed-p 'ivy)
-(package-install-file "~/.emacs.default/download-tar/ivy-20250417.1209.tar")
+(package-install-file (concat config-base-path  "/download-tar/ivy-20250417.1209.tar"))
 
   )
 
@@ -662,7 +679,7 @@
 ;
 
 (unless (package-installed-p 'swiper)
-(package-install-file "~/.emacs.default/download-tar/swiper-20250329.1401.tar")
+(package-install-file (concat config-base-path  "/download-tar/swiper-20250329.1401.tar"))
 
   )
 
@@ -673,12 +690,12 @@
 
 (unless (package-installed-p 'counsel)
 
-(package-install-file "~/.emacs.default/download-tar/counsel-20250329.1401.tar")
+(package-install-file (concat config-base-path  "/download-tar/counsel-20250329.1401.tar"))
   )
 
 
 (unless (package-installed-p 'tomelr)
-(package-install-file "~/.emacs.default/download-tar/tomelr-0.4.3.tar")
+(package-install-file (concat config-base-path  "/download-tar/tomelr-0.4.3.tar"))
 
   )
 
@@ -689,7 +706,7 @@
 ;
 
 (unless (package-installed-p 'ox-hugo)
-(package-install-file "~/.emacs.default/download-tar/ox-hugo-20250212.310.tar")
+(package-install-file (concat config-base-path  "/download-tar/ox-hugo-20250212.310.tar"))
 
   )
 
@@ -697,7 +714,7 @@
 
 
 (unless (package-installed-p 'highlight-symbol)
-(package-install-file "~/.emacs.default/download-tar/highlight-symbol-20160102.2009.tar")
+(package-install-file (concat config-base-path  "/download-tar/highlight-symbol-20160102.2009.tar"))
 
   )
 
@@ -705,7 +722,7 @@
 ;
 
 (unless (package-installed-p 'popup)
-(package-install-file "~/.emacs.default/download-tar/popup-20250101.843.tar")
+(package-install-file (concat config-base-path  "/download-tar/popup-20250101.843.tar"))
 
   )
 
@@ -714,14 +731,14 @@
 ;
 
 (unless (package-installed-p 'google-translate)
-(package-install-file "~/.emacs.default/download-tar/google-translate-20250115.609.tar")
+(package-install-file (concat config-base-path  "/download-tar/google-translate-20250115.609.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'rime)
-(package-install-file "~/.emacs.default/download-tar/rime-20241211.808.tar")
+(package-install-file (concat config-base-path  "/download-tar/rime-20241211.808.tar"))
 
   )
 
@@ -731,7 +748,7 @@
 ;
 
 (unless (package-installed-p 'xr)
-(package-install-file "~/.emacs.default/download-tar/xr-2.1.tar")
+(package-install-file (concat config-base-path  "/download-tar/xr-2.1.tar"))
 
   )
 
@@ -740,7 +757,7 @@
 ;
 
 (unless (package-installed-p 'pyim)
-(package-install-file "~/.emacs.default/download-tar/pyim-20250225.650.tar")
+(package-install-file (concat config-base-path  "/download-tar/pyim-20250225.650.tar"))
 
   )
 
@@ -748,7 +765,7 @@
 ;
 
 (unless (package-installed-p 'reformatter)
-(package-install-file "~/.emacs.default/download-tar/reformatter-20241204.1051.tar")
+(package-install-file (concat config-base-path  "/download-tar/reformatter-20241204.1051.tar"))
 
   )
 
@@ -757,7 +774,7 @@
 ;
 ;
 (unless (package-installed-p 'sqlformat)
-(package-install-file "~/.emacs.default/download-tar/sqlformat-20240325.1006.tar")
+(package-install-file (concat config-base-path  "/download-tar/sqlformat-20240325.1006.tar"))
 
   )
 
@@ -767,7 +784,7 @@
 
 
 (unless (package-installed-p 'pyvenv)
-(package-install-file "~/.emacs.default/download-tar/pyvenv-20211014.707.tar")
+(package-install-file (concat config-base-path  "/download-tar/pyvenv-20211014.707.tar"))
 
   )
 
@@ -777,7 +794,7 @@
 ;
 
 (unless (package-installed-p 'elpy)
-(package-install-file "~/.emacs.default/download-tar/elpy-20250404.2349.tar")
+(package-install-file (concat config-base-path  "/download-tar/elpy-20250404.2349.tar"))
 
   )
 
@@ -785,7 +802,7 @@
 
 
 (unless (package-installed-p 'exec-path-from-shell)
-(package-install-file "~/.emacs.default/download-tar/exec-path-from-shell-20240411.859.tar")
+(package-install-file (concat config-base-path  "/download-tar/exec-path-from-shell-20240411.859.tar"))
 
   )
 
@@ -794,14 +811,14 @@
 ;
 
 (unless (package-installed-p 'ob-mermaid)
-(package-install-file "~/.emacs.default/download-tar/ob-mermaid-20250621.1655.tar")
+(package-install-file (concat config-base-path  "/download-tar/ob-mermaid-20250621.1655.tar"))
 
   )
 
 
 ;
 (unless (package-installed-p 'move-text)
-(package-install-file "~/.emacs.default/download-tar/move-text-20231204.1514.tar")
+(package-install-file (concat config-base-path  "/download-tar/move-text-20231204.1514.tar"))
 
   )
 
@@ -810,7 +827,7 @@
 
 
 (unless (package-installed-p 'doom-themes)
-(package-install-file "~/.emacs.default/download-tar/doom-themes-20250614.958.tar")
+(package-install-file (concat config-base-path  "/download-tar/doom-themes-20250614.958.tar"))
 
   )
 
@@ -819,7 +836,7 @@
 ;
 
 (unless (package-installed-p 'zenburn-theme)
-(package-install-file "~/.emacs.default/download-tar/zenburn-theme-20240926.619.tar")
+(package-install-file (concat config-base-path  "/download-tar/zenburn-theme-20240926.619.tar"))
 
   )
 
@@ -827,7 +844,7 @@
 ;
 
 (unless (package-installed-p 'autothemer)
-(package-install-file "~/.emacs.default/download-tar/autothemer-20230414.1419.tar")
+(package-install-file (concat config-base-path  "/download-tar/autothemer-20230414.1419.tar"))
 
   )
 
@@ -837,14 +854,14 @@
 ;
 
 (unless (package-installed-p 'gruvbox-theme)
-(package-install-file "~/.emacs.default/download-tar/gruvbox-theme-20250117.222.tar")
+(package-install-file (concat config-base-path  "/download-tar/gruvbox-theme-20250117.222.tar"))
 
   )
 
 
 
 (unless (package-installed-p 'prettier-js)
-(package-install-file "~/.emacs.default/download-tar/prettier-js-20250705.322.tar")
+(package-install-file (concat config-base-path  "/download-tar/prettier-js-20250705.322.tar"))
 
   )
 
@@ -853,7 +870,7 @@
 ;
 
 (unless (package-installed-p 'emmet-mode)
-(package-install-file "~/.emacs.default/download-tar/emmet-mode-20240617.45.tar")
+(package-install-file (concat config-base-path  "/download-tar/emmet-mode-20240617.45.tar"))
 
   )
 
@@ -861,7 +878,7 @@
 ;
 
 (unless (package-installed-p 'vterm)
-(package-install-file "~/.emacs.default/download-tar/vterm-20241218.331.tar")
+(package-install-file (concat config-base-path  "/download-tar/vterm-20241218.331.tar"))
 
   )
 
@@ -870,7 +887,7 @@
 ;
 
 (unless (package-installed-p 'lsp-ui)
-(package-install-file "~/.emacs.default/download-tar/lsp-ui-20250228.2155.tar")
+(package-install-file (concat config-base-path  "/download-tar/lsp-ui-20250228.2155.tar"))
 
   )
 
@@ -879,7 +896,7 @@
 ;
 
 (unless (package-installed-p 'request)
-(package-install-file "~/.emacs.default/download-tar/request-20250219.2213.tar")
+(package-install-file (concat config-base-path  "/download-tar/request-20250219.2213.tar"))
 
   )
 
@@ -888,7 +905,7 @@
 ;
 
 (unless (package-installed-p 'lsp-java)
-(package-install-file "~/.emacs.default/download-tar/lsp-java-20250712.2133.tar")
+(package-install-file (concat config-base-path  "/download-tar/lsp-java-20250712.2133.tar"))
 
   )
 
@@ -896,7 +913,7 @@
 
 
 (unless (package-installed-p 'typescript-mode)
-(package-install-file "~/.emacs.default/download-tar/typescript-mode-20250118.2056.tar")
+(package-install-file (concat config-base-path  "/download-tar/typescript-mode-20250118.2056.tar"))
 
   )
 
@@ -904,7 +921,7 @@
 
 
 (unless (package-installed-p 'esup)
-(package-install-file "~/.emacs.default/download-tar/esup-20220202.2335.tar")
+(package-install-file (concat config-base-path  "/download-tar/esup-20220202.2335.tar"))
 
   )
 
@@ -912,7 +929,7 @@
 
 
 (unless (package-installed-p 'benchmark-init)
-(package-install-file "~/.emacs.default/download-tar/benchmark-init-20250313.1200.tar")
+(package-install-file (concat config-base-path  "/download-tar/benchmark-init-20250313.1200.tar"))
 
   )
 
@@ -954,6 +971,8 @@
   :defer t
   :config
   )
+
+
 
 (use-package
   pdf-tools
@@ -1177,7 +1196,12 @@
 
 (popwin-mode 1)
 
-(custom-set-variables '(package-selected-packages nil))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages nil))
 
 (prefer-coding-system 'utf-8)
 (add-to-list
@@ -1523,12 +1547,7 @@
 
 
 
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages nil))
+
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
