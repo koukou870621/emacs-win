@@ -1535,11 +1535,13 @@
    "-Xmx1G"
    "-XX:+UseG1GC"
    "-XX:+UseStringDeduplication"
-   "-javaagent:/home/huanghao/elisp_work/elisp/java/lombok-1.18.30.jar"))
+					; "-javaagent:/home/huanghao/elisp_work/elisp/java/lombok-1.18.30.jar"
+   (concat "-javaagent:" config-base-path "/soft/java/lombok/lombok.jar")
+   ))
 
  :config
  (setq
-  lsp-java-server-install-dir "~/elisp_work/elisp/java/jdtls-1.44.0"
+  lsp-java-server-install-dir  (concat config-base-path "/soft/java/jdtls")
   
   lsp-java-autobuild-enabled t
   lsp-java-import-gradle-enabled t
