@@ -1144,6 +1144,25 @@
   :ensure nil
   :defer t
   :config)
+
+;config-base-path
+
+;(setq treesit-extra-load-path (list  (concat  config-base-path  "/tree-sitter/lib")   ) )
+(setq treesit-extra-load-path
+      '("C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/"))
+
+(file-exists-p "C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/libtree-sitter-java.dll")
+
+;(setq major-mode-remap-alist
+ ;      '((java-mode . java-ts-mode)))
+;(treesit-load-language 'java "C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/libtree-sitter-java.dll")
+(fboundp 'treesit-load-language)
+
+;(treesit-local-parsers-on 'java "C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/libtree-sitter-java.dll")
+
+(treesit-language-available-p 'java t)
+(treesit-library-abi-version)
+(treesit-library-abi-version t)
   
 (use-package
   treesit-auto
@@ -1151,6 +1170,7 @@
   :defer t
   :config
   (global-treesit-auto-mode)
+  
   )
 
 (use-package
