@@ -1148,10 +1148,14 @@
 ;config-base-path
 
 ;(setq treesit-extra-load-path (list  (concat  config-base-path  "/tree-sitter/lib")   ) )
-(setq treesit-extra-load-path
-      '("C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/"))
+;(setq treesit-extra-load-path
+;      '("C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/"))
 
-(file-exists-p "C:/Users/USER/AppData/Roaming/emacs-win/tree-sitter/lib/libtree-sitter-java.dll")
+(setq treesit-extra-load-path
+   (list  (concat  config-base-path  "/tree-sitter/lib/"   ) )
+      )
+
+(file-exists-p      (concat   config-base-path  "/tree-sitter/lib/libtree-sitter-java.dll"  )   )
 
 ;(setq major-mode-remap-alist
  ;      '((java-mode . java-ts-mode)))
@@ -1491,18 +1495,6 @@
 (use-package hydra)
 
 
-(use-package
- company
- :ensure t
- :hook (after-init . global-company-mode)
- :config
- (setq
-  company-minimum-prefix-length 1
-  company-idle-delay 0.3
-  company-tooltip-limit 10
-  company-selection-wrap-around t)
- (global-company-mode 1))
-;(add-hook 'org-mode-hook 'company-mode)
 
 
 (use-package
@@ -1525,6 +1517,12 @@
 (use-package lsp-treemacs)
 
 
+(message "%s"
+         (concat "-javaagent:"
+                 (expand-file-name "soft/java/lombok/lombok.jar" config-base-path)  ) )
+
+
+
 (use-package
  lsp-java
  :hook (java-ts-mode . lsp-deferred)
@@ -1536,7 +1534,7 @@
    "-XX:+UseG1GC"
    "-XX:+UseStringDeduplication"
 					; "-javaagent:/home/huanghao/elisp_work/elisp/java/lombok-1.18.30.jar"
-   (concat "-javaagent:" config-base-path "/soft/java/lombok/lombok.jar")
+   (concat "-javaagent:"    (expand-file-name   "soft/java/lombok/lombok.jar"  config-base-path  ) )
    ))
 
  :config
