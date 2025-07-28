@@ -1230,7 +1230,11 @@
 (prefer-coding-system 'utf-8)
 (add-to-list
  'mode-line-format '(:eval (format " %s" buffer-file-coding-system)))
+
+(setq create-lockfiles nil)
 (setq make-backup-files nil)
+
+
 (set-face-attribute 'default nil :family "Noto Sans" :height 140)
 (setq treemacs-show-hidden-files t)
 (set-language-environment "Japanese")
