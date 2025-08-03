@@ -1,9 +1,3 @@
-(message "xxx")
-;(setq config-base-path "~/emacs-win")
-;(setq esup-user-init-file (concat config-base-path "/init.el"))
-;(setq package-enable-at-startup nil)
-;(setq use-package-always-ensure nil)
-
 
 ;(profiler-start 'cpu)
 (setq minor-mode-alist
@@ -1582,4 +1576,13 @@
 (message "Emacs loaded in %s" (emacs-init-time)) 
 
 ;(profiler-stop)
+
+
+
+(with-eval-after-load 'lsp-mode
+  (setq lsp-go-gopls-server-path    (concat config-base-path "/soft/go/gopls.exe")      ))
+
+
+(setq evil-ex-history nil)
+
 (provide 'common)
